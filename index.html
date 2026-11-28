@@ -154,6 +154,217 @@ footer img{height:54px;width:auto}
 .disclaimer{color:var(--muted);font-size:.84rem;margin-top:1.6rem;max-width:100ch}
 .credits{color:var(--muted);font-size:.78rem;margin-top:1rem}
 </style>
+<style id="ccs-rec-styles">
+.ccs-rec-widget{
+    --bg:#eef2f5;
+    --bg-2:#e3eaef;
+    --surface:#ffffff;
+    --surface-2:#f4f7f9;
+    --surface-3:#eaf0f3;
+    --ink:#122334;
+    --ink-2:#3d5266;
+    --ink-3:#687d8f;
+    --line:#d3dde3;
+    --navy:#0e2a47;
+    --navy-2:#14365c;
+    --teal:#0d7a68;
+    --teal-dark:#095c4f;
+    --teal-soft:#e2f2ee;
+    --gold:#c49a3a;
+    --gold-soft:#faf1dc;
+    --bot-bubble:#f1f5f7;
+    --shadow:0 18px 50px rgba(14,42,71,.16), 0 4px 14px rgba(14,42,71,.08);
+    --shadow-sm:0 6px 20px rgba(14,42,71,.10);
+    --radius:18px;
+  }
+@media (prefers-color-scheme: dark){.ccs-rec-widget{
+      --bg:#0b1622;
+      --bg-2:#0e1d2e;
+      --surface:#132638;
+      --surface-2:#182f45;
+      --surface-3:#1d364f;
+      --ink:#eef4f8;
+      --ink-2:#bccfdc;
+      --ink-3:#8fa6b8;
+      --line:#2a435c;
+      --navy:#0a1f36;
+      --navy-2:#123354;
+      --teal:#2bb49c;
+      --teal-dark:#2bb49c;
+      --teal-soft:#143a34;
+      --gold:#d9b45c;
+      --gold-soft:#3a3018;
+      --bot-bubble:#1b324a;
+      --shadow:0 18px 50px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.3);
+      --shadow-sm:0 6px 20px rgba(0,0,0,.35);
+    }}
+.ccs-rec-chat-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
+  }
+.ccs-rec-chat-head{
+    display:flex;align-items:center;gap:13px;padding:16px 18px;
+    background:linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 100%);color:#fff;
+  }
+.ccs-rec-avatar{
+    position:relative;width:50px;height:50px;flex:0 0 50px;border-radius:50%;
+    background:linear-gradient(145deg,#f0d488,var(--gold));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:.82rem;color:#231a04;letter-spacing:.02em;
+    border:2px solid rgba(255,255,255,.55);
+  }
+.ccs-rec-avatar::after{
+    content:"";position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;
+    background:#35c26e;border:2.5px solid var(--navy);
+  }
+.ccs-rec-chat-head .ccs-rec-who{flex:1;min-width:0}
+.ccs-rec-chat-head .ccs-rec-who strong{display:block;font-size:1.02rem;line-height:1.25}
+.ccs-rec-chat-head .ccs-rec-who span{display:block;font-size:.82rem;color:#bcd2e6;margin-top:2px}
+.ccs-rec-live-tag{
+    font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    background:rgba(53,194,110,.18);color:#7fe3a8;border:1px solid rgba(53,194,110,.45);
+    padding:6px 10px;border-radius:999px;white-space:nowrap;
+  }
+.ccs-rec-chat-log{
+    padding:20px 18px 8px;display:flex;flex-direction:column;gap:14px;
+    height:480px;overflow-y:auto;background:
+      radial-gradient(420px 200px at 100% 0%, rgba(13,122,104,.05), transparent 60%),
+      var(--surface);
+    scroll-behavior:smooth;
+  }
+@media (max-width:560px){.ccs-rec-chat-log{height:56vh;min-height:380px}}
+.ccs-rec-msg{display:flex;gap:10px;max-width:88%;animation:rise .28s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.ccs-rec-msg{animation:none}.ccs-rec-chat-log{scroll-behavior:auto}}
+.ccs-rec-msg .ccs-rec-mini{
+    width:32px;height:32px;flex:0 0 32px;border-radius:50%;margin-top:2px;
+    background:linear-gradient(145deg,#f0d488,var(--gold));color:#231a04;
+    display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:900;
+  }
+.ccs-rec-msg .ccs-rec-bubble{
+    padding:12px 15px;border-radius:16px;font-size:.94rem;line-height:1.55;
+  }
+.ccs-rec-msg.ccs-rec-bot{align-self:flex-start}
+.ccs-rec-msg.ccs-rec-bot .ccs-rec-bubble{background:var(--bot-bubble);border:1px solid var(--line);border-bottom-left-radius:5px;color:var(--ink)}
+.ccs-rec-msg.ccs-rec-user{align-self:flex-end;flex-direction:row-reverse}
+.ccs-rec-msg.ccs-rec-user .ccs-rec-bubble{background:var(--teal);color:#fff;border-bottom-right-radius:5px}
+@media (prefers-color-scheme: dark){.ccs-rec-msg.ccs-rec-user .ccs-rec-bubble{background:#0f6a59}}
+.ccs-rec-msg .ccs-rec-bubble p{margin:0 0 8px}
+.ccs-rec-msg .ccs-rec-bubble p:last-child{margin-bottom:0}
+.ccs-rec-msg .ccs-rec-bubble ul{margin:4px 0 8px;padding-left:19px}
+.ccs-rec-msg .ccs-rec-bubble li{margin-bottom:4px}
+.ccs-rec-msg .ccs-rec-bubble strong{font-weight:800}
+.ccs-rec-typing{display:inline-flex;gap:5px;padding:14px 16px;background:var(--bot-bubble);border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:5px}
+.ccs-rec-typing i{width:7px;height:7px;border-radius:50%;background:var(--ink-3);animation:blink 1.1s infinite}
+.ccs-rec-typing i:nth-child(2){animation-delay:.18s}
+.ccs-rec-typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+@media (prefers-reduced-motion: reduce){.ccs-rec-typing i{animation:none;opacity:.6}}
+.ccs-rec-summary-card{
+    border:1.5px dashed var(--gold);background:var(--gold-soft);border-radius:14px;
+    padding:13px 15px;font-size:.9rem;line-height:1.6;color:var(--ink);
+  }
+.ccs-rec-summary-card h4{margin:0 0 7px;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.ccs-rec-summary-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
+.ccs-rec-summary-card dt{font-weight:800}
+.ccs-rec-summary-card dd{margin:0;word-break:break-word}
+.ccs-rec-summary-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.ccs-rec-summary-actions button{
+    font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;border-radius:999px;padding:8px 14px;
+    border:1px solid var(--navy);background:var(--navy);color:#fff;
+  }
+.ccs-rec-summary-actions button.ccs-rec-ghost{background:transparent;color:var(--ink);border-color:var(--ink-3)}
+.ccs-rec-summary-actions button:hover{filter:brightness(1.12)}
+.ccs-rec-chips{
+    display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 4px;background:var(--surface);
+  }
+.ccs-rec-chip{
+    font:inherit;font-size:.83rem;font-weight:700;cursor:pointer;
+    border:1.5px solid var(--teal);color:var(--teal-dark);background:var(--teal-soft);
+    padding:8px 14px;border-radius:999px;transition:transform .12s ease, background .12s ease;
+  }
+@media (prefers-color-scheme: dark){.ccs-rec-chip{color:#7fe0cd}}
+.ccs-rec-chip:hover{background:var(--teal);color:#fff}
+.ccs-rec-chip:active{transform:scale(.97)}
+.ccs-rec-chip.ccs-rec-primary{background:var(--teal);color:#fff}
+.ccs-rec-chip.ccs-rec-primary:hover{background:var(--teal-dark)}
+.ccs-rec-composer{
+    display:flex;gap:10px;padding:14px 18px 18px;background:var(--surface);align-items:flex-end;
+  }
+.ccs-rec-composer textarea{
+    flex:1;font:inherit;font-size:.95rem;line-height:1.45;color:var(--ink);
+    background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;
+    padding:12px 14px;resize:none;min-height:48px;max-height:120px;
+  }
+.ccs-rec-composer textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.ccs-rec-send-btn{
+    font:inherit;font-weight:800;font-size:.92rem;cursor:pointer;border:none;
+    background:var(--teal);color:#fff;border-radius:14px;padding:0 22px;height:48px;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+.ccs-rec-send-btn:hover{background:var(--teal-dark)}
+.ccs-rec-send-btn svg{width:17px;height:17px;flex:0 0 17px}
+.ccs-rec-composer-note{padding:0 18px 14px;margin:-6px 0 0;font-size:.78rem;color:var(--ink-3);background:var(--surface);line-height:1.5}
+.ccs-rec-panel{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);padding:18px;
+  }
+.ccs-rec-panel h3{
+    margin:0 0 4px;font-size:.76rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);
+  }
+.ccs-rec-panel h3 + p{margin:0 0 12px;font-size:.88rem;color:var(--ink-2);line-height:1.5}
+.ccs-rec-svc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.ccs-rec-svc-list button{
+    width:100%;text-align:left;font:inherit;cursor:pointer;background:none;border:none;
+    display:flex;gap:11px;align-items:flex-start;padding:10px 8px;border-radius:11px;color:var(--ink);
+  }
+.ccs-rec-svc-list button:hover{background:var(--surface-2)}
+.ccs-rec-svc-list .ccs-rec-ic{
+    width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--teal-soft);
+    display:flex;align-items:center;justify-content:center;color:var(--teal-dark);
+  }
+@media (prefers-color-scheme: dark){.ccs-rec-svc-list .ccs-rec-ic{color:#7fe0cd}}
+.ccs-rec-svc-list .ccs-rec-ic svg{width:18px;height:18px}
+.ccs-rec-svc-list strong{display:block;font-size:.92rem;line-height:1.3}
+.ccs-rec-svc-list span{display:block;font-size:.8rem;color:var(--ink-3);line-height:1.45;margin-top:1px}
+.ccs-rec-honest{
+    display:flex;gap:10px;align-items:flex-start;background:var(--gold-soft);
+    border:1px solid var(--gold);border-radius:var(--radius);padding:15px 16px;
+  }
+.ccs-rec-honest svg{width:20px;height:20px;flex:0 0 20px;color:var(--gold);margin-top:1px}
+.ccs-rec-honest p{margin:0;font-size:.85rem;line-height:1.55;color:var(--ink)}
+.ccs-rec-honest strong{display:block;font-size:.9rem;margin-bottom:2px}
+.ccs-rec-toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);z-index:50;
+    background:var(--navy);color:#fff;font-size:.88rem;font-weight:700;
+    padding:12px 20px;border-radius:999px;box-shadow:var(--shadow);
+    transition:transform .3s ease;pointer-events:none;max-width:92vw;text-align:center;
+  }
+.ccs-rec-toast.ccs-rec-show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){.ccs-rec-toast{transition:none}.ccs-rec-chip{transition:none}}
+.ccs-rec-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- CCS AI Receptionist widget chrome (new) ---- */
+.ccs-rec-fab{position:fixed;right:16px;bottom:20px;z-index:9999;width:60px;height:60px;border-radius:50%;border:2px solid #c49a3a;background:#0e2a47;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(14,42,71,.35);padding:0}
+.ccs-rec-fab svg{width:28px;height:28px}
+.ccs-rec-fab:hover{background:#14365c}
+.ccs-rec-panel{position:fixed;right:16px;bottom:92px;z-index:9998;width:min(420px,calc(100vw - 32px));height:min(700px,calc(100dvh - 120px));display:none;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(14,42,71,.25);overflow:hidden}
+.ccs-rec-widget.ccs-rec-open .ccs-rec-panel{display:flex}
+.ccs-rec-panel-scroll{flex:1;min-height:0;overflow-y:auto}
+.ccs-rec-chat-card{height:600px;border:none;border-radius:0;box-shadow:none;flex:none}
+.ccs-rec-chat-log{height:auto;flex:1;min-height:120px}
+.ccs-rec-close{margin-left:8px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:50%;width:32px;height:32px;min-height:32px;padding:0;cursor:pointer;font-size:14px;line-height:1;flex:0 0 auto}
+.ccs-rec-topics{padding:2px 16px 12px}
+.ccs-rec-topics summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--ink-2);padding:8px 0;list-style-position:inside}
+.ccs-rec-honest{margin:0 16px 16px}
+.ccs-rec-toast{z-index:10000}
+@media (max-width:600px){
+.ccs-rec-fab{right:12px;bottom:16px;width:56px;height:56px}
+.ccs-rec-panel{right:12px;bottom:84px;width:calc(100vw - 24px);height:calc(100dvh - 110px)}
+.ccs-rec-chat-card{height:520px}
+}
+
+</style>
 </head>
 <body>
 <div class="topbar">EST. 2005 &nbsp;•&nbsp; <b>20+ YEARS OF EXPERIENCE</b> &nbsp;•&nbsp; Visit us at <a href="https://certifiedconsumerservice.com">certifiedconsumerservice.com</a></div>
@@ -494,6 +705,432 @@ document.getElementById('consultForm').addEventListener('submit', function(e){
   out.style.display = 'block';
   out.scrollIntoView({behavior:'smooth', block:'nearest'});
 });
+</script>
+<!-- ===== AI Receptionist widget — Certified Consumer Services (merged 2026-11-28; on-page widget, not a separate page) ===== -->
+<div class="ccs-rec-widget" id="ccs-rec-widget">
+  <button type="button" class="ccs-rec-fab" id="ccs-rec-fab" aria-label="Chat with our AI receptionist" aria-expanded="false" title="Chat with us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
+  <div class="ccs-rec-panel" id="ccs-rec-panel" role="dialog" aria-label="AI Receptionist chat">
+    <div class="ccs-rec-panel-scroll" id="ccs-rec-panel-scroll">
+<section class="ccs-rec-chat-card" aria-label="AI receptionist chat">
+      <div class="ccs-rec-chat-head">
+        <div class="ccs-rec-avatar" aria-hidden="true">CCS</div>
+        <div class="ccs-rec-who">
+          <strong>Certified Consumer Services</strong>
+          <span>AI Receptionist · replies instantly</span>
+        </div>
+        <span class="ccs-rec-live-tag">● Online</span><button type="button" class="ccs-rec-close" id="ccs-rec-close" aria-label="Close chat">✕</button>
+      </div>
+
+      <div class="ccs-rec-chat-log" id="ccs-rec-chatLog" aria-live="polite" aria-label="Conversation"></div>
+
+      <div class="ccs-rec-chips" id="ccs-rec-chips" role="group" aria-label="Quick topics"></div>
+
+      <form class="ccs-rec-composer" id="ccs-rec-composer">
+        <label class="ccs-rec-sr-only" for="ccs-rec-inputBox">Type your message</label>
+        <textarea id="ccs-rec-inputBox" rows="1" placeholder="Type a message… try “What services do you offer?”" autocomplete="off"></textarea>
+        <button class="ccs-rec-send-btn" type="submit">
+          Send
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+        </button>
+      </form>
+      <p class="ccs-rec-composer-note">This receptionist prepares a consultation summary for the office — it never asks for your Social Security number, bank login, or full account numbers in chat.</p>
+    </section>
+<details class="ccs-rec-topics"><summary>What it can help with</summary>
+<ul class="ccs-rec-svc-list">
+          <li><button type="button" data-ask="Tell me about personal credit analysis">
+            <span class="ccs-rec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+            <span><strong>Personal Credit Analysis</strong><span>A full review of your credit reports to find what's holding your score back.</span></span>
+          </button></li>
+          <li><button type="button" data-ask="Tell me about business credit analysis">
+            <span class="ccs-rec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+            <span><strong>Business Credit Analysis</strong><span>Review of your business credit profile and what to fix first.</span></span>
+          </button></li>
+          <li><button type="button" data-ask="Can you remove hard inquiries?">
+            <span class="ccs-rec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M7 12h10M10 18h4"/></svg></span>
+            <span><strong>Hard Inquiry Removal</strong><span>Help challenging inquiries that are wrong or unauthorized.</span></span>
+          </button></li>
+          <li><button type="button" data-ask="Can you fix wrong personal information on my report?">
+            <span class="ccs-rec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            <span><strong>Personal Info Correction</strong><span>Wrong names, addresses, or details cleaned up on your reports.</span></span>
+          </button></li>
+          <li><button type="button" data-ask="What about unverifiable information on my report?">
+            <span class="ccs-rec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span>
+            <span><strong>Unverifiable Info Removal</strong><span>Items the bureaus can't verify can be challenged for removal.</span></span>
+          </button></li>
+        </ul>
+</details>
+<div class="ccs-rec-honest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong>Honest, by design</strong>The receptionist never promises deletions or a specific score. Results vary by report — that's the same straight answer a client gets from the office.</p>
+      </div>
+    </div>
+  </div>
+<div class="ccs-rec-toast" id="ccs-rec-toast" role="status"></div>
+</div>
+<script>
+
+(function(){
+  "use strict";
+  var log = document.getElementById('ccs-rec-chatLog');
+  var chipsBox = document.getElementById('ccs-rec-chips');
+  var form = document.getElementById('ccs-rec-composer');
+  var input = document.getElementById('ccs-rec-inputBox');
+  var toast = document.getElementById('ccs-rec-toast');
+  var PHONE = '(833) 467-6593';
+  var PHONE_LINK = '<a href="tel:+18334676593">' + PHONE + '</a>';
+
+  var intake = null; // {step, data:{}}
+  var lastSummary = '';
+
+  var DEFAULT_CHIPS = [
+    {label:'Our services', text:'What services do you offer?'},
+    {label:'How it works', text:'How does the process work?'},
+    {label:'Hard inquiries', text:'Can you remove hard inquiries?'},
+    {label:'Book a consultation', text:'I want to book a consultation', primary:true}
+  ];
+  var AFTER_CHIPS = [
+    {label:'Book a consultation', text:'I want to book a consultation', primary:true},
+    {label:'What does it cost?', text:'What does it cost?'},
+    {label:'Contact the office', text:'How do I contact the office?'},
+    {label:'Start over', text:'__restart__'}
+  ];
+
+  function scrollDown(){ log.scrollTop = log.scrollHeight; }
+
+  function addMsg(who, html){
+    var wrap = document.createElement('div');
+    wrap.className = 'ccs-rec-msg ccs-rec-' + who;
+    if(who === 'bot'){
+      var mini = document.createElement('div');
+      mini.className = 'ccs-rec-mini'; mini.setAttribute('aria-hidden','true'); mini.textContent = 'CCS';
+      wrap.appendChild(mini);
+    }
+    var b = document.createElement('div');
+    b.className = 'ccs-rec-bubble'; b.innerHTML = html;
+    wrap.appendChild(b);
+    log.appendChild(wrap);
+    scrollDown();
+    return b;
+  }
+  function addUser(text){
+    var b = addMsg('user','');
+    b.textContent = text;
+    scrollDown();
+  }
+  function showTyping(cb, delay){
+    var t = document.createElement('div');
+    t.className = 'msg bot';
+    t.innerHTML = '<div class="ccs-rec-mini" aria-hidden="true">CCS</div><div class="ccs-rec-typing" aria-hidden="true"><i></i><i></i><i></i></div>';
+    log.appendChild(t); scrollDown();
+    setTimeout(function(){ t.remove(); cb(); }, delay || 650);
+  }
+  function botSay(html, chips){
+    showTyping(function(){
+      addMsg('bot', html);
+      setChips(chips || AFTER_CHIPS);
+    });
+  }
+  function setChips(list){
+    chipsBox.innerHTML = '';
+    list.forEach(function(c){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ccs-rec-chip' + (c.primary ? ' ccs-rec-primary' : '');
+      btn.textContent = c.label;
+      btn.addEventListener('click', function(){ handleUserText(c.text); });
+      chipsBox.appendChild(btn);
+    });
+  }
+  function showToast(text){
+    toast.textContent = text;
+    toast.classList.add('ccs-rec-show');
+    setTimeout(function(){ toast.classList.remove('ccs-rec-show'); }, 2600);
+  }
+
+  /* ---------------- Intake flow ---------------- */
+  var STEPS = [
+    {key:'name',    ask:'Great — I\'ll get a consultation request started for you. First, what\'s your <strong>full name</strong>?', hint:'Please enter a name.'},
+    {key:'contact', ask:'Thanks, {name}. What\'s the best <strong>phone number or email</strong> for the office to reach you?', hint:'Please add a phone number or an email with an @ in it.'},
+    {key:'service', ask:'What do you need help with? Pick one: <strong>Personal credit</strong>, <strong>Business credit</strong>, <strong>Hard inquiries</strong>, <strong>Wrong personal info</strong>, or <strong>Unverifiable items</strong> — or just describe it in your own words.', hint:'Tell me the service, or describe the issue.'},
+    {key:'detail',  ask:'Last thing — in a sentence or two, <strong>what\'s going on with your credit</strong> right now? (You can also type “skip”.)', hint:''},
+    {key:'time',    ask:'When is the best time for the office to reach out — <strong>morning, afternoon, or evening</strong>?', hint:'Morning, afternoon, or evening all work.'}
+  ];
+  function startIntake(){
+    intake = {step:0, data:{}};
+    botSay(STEPS[0].ask, [{label:'Cancel booking', text:'__cancel__'}]);
+    setTimeout(function(){ input.focus(); }, 750);
+  }
+  function cancelIntake(){
+    intake = null;
+    botSay('<p>No problem — the booking is cancelled. Nothing was saved or sent.</p><p>Anything else I can help with? You can also reach the office at ' + PHONE_LINK + '.</p>', DEFAULT_CHIPS);
+  }
+  function finishIntake(){
+    var d = intake.data; intake = null;
+    var svc = d.service || 'Credit help';
+    lastSummary =
+      'CONSULTATION REQUEST — Certified Consumer Services LLC\n' +
+      'Name: ' + (d.name||'') + '\n' +
+      'Contact: ' + (d.contact||'') + '\n' +
+      'Service: ' + svc + '\n' +
+      'Details: ' + (d.detail||'—') + '\n' +
+      'Best time to reach: ' + (d.time||'') + '\n' +
+      'Office phone: ' + PHONE;
+    var html =
+      '<p>All set, <strong>' + escapeHtml(firstName(d.name)) + '</strong> — here\'s your consultation request:</p>' +
+      '<div class="ccs-rec-summary-card"><h4>Consultation Request</h4><dl>' +
+      '<dt>Name</dt><dd>' + escapeHtml(d.name||'') + '</dd>' +
+      '<dt>Contact</dt><dd>' + escapeHtml(d.contact||'') + '</dd>' +
+      '<dt>Service</dt><dd>' + escapeHtml(svc) + '</dd>' +
+      '<dt>Details</dt><dd>' + escapeHtml(d.detail||'—') + '</dd>' +
+      '<dt>Best time</dt><dd>' + escapeHtml(d.time||'') + '</dd>' +
+      '</dl><div class="ccs-rec-summary-actions">' +
+      '<button type="button" id="ccs-rec-copySummaryBtn">Copy summary</button>' +
+      '<button type="button" id="ccs-rec-dlSummaryBtn" class="ccs-rec-ghost">Download .txt</button>' +
+      '</div></div>' +
+      '<p style="margin-top:10px">Copy or download that summary and send it to the office, or just call ' + PHONE_LINK + ' and reference it. A real person from Certified Consumer Services will follow up — no deletions or scores are ever guaranteed, and results vary by report.</p>';
+    showTyping(function(){
+      var b = addMsg('bot', html);
+      setChips(AFTER_CHIPS);
+      var cp = b.querySelector('#ccs-rec-copySummaryBtn');
+      var dl = b.querySelector('#ccs-rec-dlSummaryBtn');
+      if(cp) cp.addEventListener('click', copySummary);
+      if(dl) dl.addEventListener('click', downloadSummary);
+    });
+  }
+  function copySummary(){
+    function done(){ showToast('Summary copied — ready to paste anywhere.'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummary).then(done, function(){ fallbackCopy(done); });
+    } else { fallbackCopy(done); }
+  }
+  function fallbackCopy(done){
+    var ta = document.createElement('textarea');
+    ta.value = lastSummary; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); done();
+  }
+  function downloadSummary(){
+    var blob = new Blob([lastSummary], {type:'text/plain'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'consultation-request.txt';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    showToast('Summary downloaded.');
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function firstName(full){ return (full||'there').trim().split(/\s+/)[0]; }
+
+  function stepIntake(text){
+    var step = STEPS[intake.step];
+    var val = text.trim();
+    if(step.key === 'contact'){
+      var okPhone = (val.replace(/\D/g,'').length >= 7);
+      var okEmail = /.+@.+\..+/.test(val);
+      if(!okPhone && !okEmail){ botSay('<p>That doesn\'t look like a phone number or email yet. ' + step.hint + '</p>', [{label:'Cancel booking', text:'__cancel__'}]); return; }
+    }
+    if(step.key !== 'detail' && val.length < 2){
+      botSay('<p>' + step.hint + '</p>', [{label:'Cancel booking', text:'__cancel__'}]); return;
+    }
+    if(step.key === 'detail' && /^skip$/i.test(val)) val = '—';
+    if(step.key === 'service') val = normalizeService(val);
+    if(step.key === 'time') val = normalizeTime(val);
+    intake.data[step.key] = val;
+    intake.step++;
+    if(intake.step >= STEPS.length){ finishIntake(); return; }
+    var next = STEPS[intake.step];
+    var ask = next.ask.replace('{name}', escapeHtml(firstName(intake.data.name)));
+    botSay(ask, [{label:'Cancel booking', text:'__cancel__'}]);
+  }
+  function normalizeService(v){
+    var t = v.toLowerCase();
+    if(t.indexOf('business') > -1) return 'Business credit analysis';
+    if(t.indexOf('inquir') > -1) return 'Hard inquiry removal';
+    if(t.indexOf('personal info') > -1 || t.indexOf('wrong') > -1 || t.indexOf('address') > -1 || t.indexOf('name') > -1) return 'Personal info correction';
+    if(t.indexOf('unverif') > -1) return 'Unverifiable info removal';
+    if(t.indexOf('personal') > -1 || t.indexOf('credit') > -1) return 'Personal credit analysis';
+    return v;
+  }
+  function normalizeTime(v){
+    var t = v.toLowerCase();
+    if(t.indexOf('morn') > -1) return 'Morning';
+    if(t.indexOf('after') > -1) return 'Afternoon';
+    if(t.indexOf('even') > -1 || t.indexOf('night') > -1) return 'Evening';
+    return v;
+  }
+
+  /* ---------------- Knowledge base ---------------- */
+  function answer(text){
+    var t = ' ' + text.toLowerCase() + ' ';
+
+    if(/\b(book|appointment|consult|schedule|sign up|get started|start)\b/.test(t)){
+      startIntake(); return;
+    }
+    if(/(cost|price|pricing|how much|fee|charge|pay)/.test(t)){
+      botSay('<p>Pricing depends on what your reports actually need, so I won\'t guess a number here — that\'s set after a proper look at your credit.</p><p>The honest first step is a <strong>consultation</strong>: the office reviews your situation and tells you exactly what they can help with before you commit to anything. Want me to start one, or call ' + PHONE_LINK + '?</p>',
+        [{label:'Book a consultation', text:'I want to book a consultation', primary:true},{label:'Our services', text:'What services do you offer?'},{label:'Contact the office', text:'How do I contact the office?'}]);
+      return;
+    }
+    if(/(guarantee|promise|delete everything|raise my score by|850|how many points)/.test(t)){
+      botSay('<p>Straight answer: <strong>no one can guarantee deletions or a specific score</strong> — and you should be careful with anyone who promises that.</p><p>What Certified Consumer Services does guarantee is a real review of your reports and proper challenges for items that are wrong, unauthorized, or unverifiable. Results vary from person to person.</p>');
+      return;
+    }
+    if(/(hard inquir|inquiries|inquiry)/.test(t)){
+      botSay('<p><strong>Hard inquiries</strong> show up when a lender pulls your credit. Ones that are wrong or that you never authorized can hurt you — and they can be challenged.</p><p>As part of an analysis, the office checks every inquiry on your reports and disputes the ones that don\'t belong there. Want a consultation so they can look at yours?</p>',
+        [{label:'Book a consultation', text:'I want to book a consultation', primary:true},{label:'Our services', text:'What services do you offer?'}]);
+      return;
+    }
+    if(/(business)/.test(t)){
+      botSay('<p>Our <strong>business credit analysis</strong> is a full review of your business credit profile — what\'s reporting, what\'s hurting it, and what to fix first so your business can stand on its own credit.</p><p>Want me to set up a consultation for your business?</p>',
+        [{label:'Book a consultation', text:'I want to book a consultation', primary:true},{label:'Personal credit instead', text:'Tell me about personal credit analysis'}]);
+      return;
+    }
+    if(/(personal info|wrong name|wrong address|incorrect info|fix.*info|personal credit|my credit|analysis|analyze)/.test(t)){
+      if(/(personal info|wrong|incorrect|fix)/.test(t) && !/(analysis|analyze)/.test(t)){
+        botSay('<p>Yes — wrong <strong>personal information</strong> (names, addresses, and other details that aren\'t yours or aren\'t accurate) can be corrected on your credit reports, and cleaning it up is part of what the office does.</p><p>It matters more than people think: mixed-up personal info is often how wrong accounts end up on a report. Want a consultation to get yours reviewed?</p>',
+          [{label:'Book a consultation', text:'I want to book a consultation', primary:true},{label:'Our services', text:'What services do you offer?'}]);
+        return;
+      }
+      botSay('<p>A <strong>personal credit analysis</strong> is a line-by-line review of your credit reports. The office looks for wrong or unverifiable items, unauthorized inquiries, and bad personal info — then builds a plan for what to challenge first.</p><p>It\'s the right first step before any disputes. Shall I book you a consultation?</p>',
+        [{label:'Book a consultation', text:'I want to book a consultation', primary:true},{label:'How it works', text:'How does the process work?'}]);
+      return;
+    }
+    if(/(unverifiable|verify|not mine|doesn.t belong|wrong account|fraud|identity theft)/.test(t)){
+      botSay('<p>If an item on your report <strong>can\'t be verified</strong> by the bureau or the company reporting it — or it simply isn\'t yours — it can be challenged for removal.</p><p>That\'s a core part of the work here, along with fixing wrong personal info and unauthorized inquiries. A consultation starts with a full analysis so nothing gets missed.</p>',
+        [{label:'Book a consultation', text:'I want to book a consultation', primary:true},{label:'Our services', text:'What services do you offer?'}]);
+      return;
+    }
+    if(/(service|offer|do you do|help with|what can)/.test(t)){
+      botSay('<p>Certified Consumer Services is a credit consulting company. Here\'s what we help with:</p><ul>' +
+        '<li><strong>Personal credit analysis</strong> — a full review of your reports</li>' +
+        '<li><strong>Business credit analysis</strong> — for your company\'s credit profile</li>' +
+        '<li><strong>Hard inquiry removal</strong> — challenging wrong or unauthorized inquiries</li>' +
+        '<li><strong>Personal info correction</strong> — wrong names, addresses, and details</li>' +
+        '<li><strong>Unverifiable info removal</strong> — items that can\'t be verified</li></ul>' +
+        '<p>Which one sounds like your situation — or shall I book you a consultation and let the office sort it out?</p>',
+        [{label:'Book a consultation', text:'I want to book a consultation', primary:true},{label:'How it works', text:'How does the process work?'},{label:'What does it cost?', text:'What does it cost?'}]);
+      return;
+    }
+    if(/(process|how it works|how does|steps|what happens)/.test(t)){
+      botSay('<p>Here\'s how it works:</p><ul>' +
+        '<li><strong>1. Consultation</strong> — you talk with the office about your goals and situation.</li>' +
+        '<li><strong>2. Analysis</strong> — your reports get a full review: inquiries, personal info, and unverifiable items.</li>' +
+        '<li><strong>3. A plan</strong> — you hear exactly what can be challenged and in what order.</li>' +
+        '<li><strong>4. The work</strong> — disputes and corrections are handled for the items identified.</li></ul>' +
+        '<p>No guaranteed deletions, no promised scores — just a real review and real work. Ready for step 1?</p>',
+        [{label:'Book a consultation', text:'I want to book a consultation', primary:true},{label:'Our services', text:'What services do you offer?'}]);
+      return;
+    }
+    if(/(phone|call|contact|email|reach|talk to a person|human|someone real)/.test(t)){
+      botSay('<p>Of course — you can reach the office directly at ' + PHONE_LINK + '.</p><p>We\'re located at <strong>971 US Highway 202N, Ste R, Branchburg, NJ 08876</strong>. Or I can take a consultation request right here and prepare the summary for you.</p>',
+        [{label:'Book a consultation', text:'I want to book a consultation', primary:true},{label:'Our services', text:'What services do you offer?'}]);
+      return;
+    }
+    if(/(where|located|address|location|branchburg|new jersey|nj)/.test(t)){
+      botSay('<p>Certified Consumer Services LLC is at <strong>971 US Highway 202N, Ste R, Branchburg, NJ 08876, USA</strong>.</p><p>You can also call the office at ' + PHONE_LINK + ', or handle everything right here in chat — want me to start a consultation request?</p>',
+        [{label:'Book a consultation', text:'I want to book a consultation', primary:true},{label:'Contact the office', text:'How do I contact the office?'}]);
+      return;
+    }
+    if(/(hour|open|when)/.test(t)){
+      botSay('<p>I\'m here <strong>24/7</strong> to answer questions and take consultation requests. For office hours and the fastest answer on timing, call ' + PHONE_LINK + ' — or leave a request here and the office will reach out.</p>',
+        [{label:'Book a consultation', text:'I want to book a consultation', primary:true},{label:'Contact the office', text:'How do I contact the office?'}]);
+      return;
+    }
+    if(/(how long|timeline|fast|quick|results)/.test(t)){
+      botSay('<p>Timelines depend on your reports and how the bureaus respond, so I won\'t invent a number. What I can promise is that it starts with a real analysis — the office tells you what they found and what the plan is before any work begins.</p><p>Want to get that first step going?</p>',
+        [{label:'Book a consultation', text:'I want to book a consultation', primary:true},{label:'How it works', text:'How does the process work?'}]);
+      return;
+    }
+    if(/(ssn|social security|password|bank account|login)/.test(t)){
+      botSay('<p>Good instinct to be careful — <strong>never share your Social Security number, passwords, or bank logins in a chat</strong>, including this one. The office will tell you exactly what they need, and how to share it safely, during your consultation.</p><p>Anything else I can help with?</p>');
+      return;
+    }
+    if(/(thank|thanks|great|awesome|perfect)/.test(t)){
+      botSay('<p>You\'re welcome! If you\'d like, I can set up a consultation request in about a minute — or you can call the office anytime at ' + PHONE_LINK + '.</p>',
+        [{label:'Book a consultation', text:'I want to book a consultation', primary:true},{label:'Our services', text:'What services do you offer?'}]);
+      return;
+    }
+    if(/^(hi|hello|hey|good morning|good afternoon|good evening|yo)\b/.test(t.trim())){
+      botSay('<p>Hello! Good to see you. I can explain our credit services, walk you through how it works, or set up a consultation. What are you looking to fix on your credit?</p>', DEFAULT_CHIPS);
+      return;
+    }
+    if(/(bye|goodbye|that.s all|no thanks)/.test(t)){
+      botSay('<p>Thanks for stopping by. When you\'re ready, the office is at ' + PHONE_LINK + ' — and I\'ll be right here on the site. Take care!</p>', DEFAULT_CHIPS);
+      return;
+    }
+    // Fallback
+    botSay('<p>I want to make sure I get you the right answer. I can help with:</p><ul>' +
+      '<li>Our <strong>services</strong> — personal &amp; business credit analysis, hard inquiries, personal info, unverifiable items</li>' +
+      '<li><strong>How the process works</strong> and what it costs</li>' +
+      '<li><strong>Booking a consultation</strong></li>' +
+      '<li>Reaching the office at ' + PHONE_LINK + '</li></ul>' +
+      '<p>Try one of those — or tap a topic below.</p>', DEFAULT_CHIPS);
+  }
+
+  /* ---------------- Wiring ---------------- */
+  function handleUserText(raw){
+    var text = (raw || '').trim();
+    if(!text) return;
+    if(text === '__restart__'){ restart(); return; }
+    if(text === '__cancel__'){
+      if(intake){ addUser('Cancel booking'); cancelIntake(); }
+      return;
+    }
+    addUser(text);
+    if(intake){ stepIntake(text); return; }
+    answer(text);
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = input.value;
+    input.value = '';
+    input.style.height = 'auto';
+    handleUserText(v);
+  });
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); }
+  });
+  input.addEventListener('input', function(){
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+  });
+  document.querySelectorAll('#ccs-rec-panel [data-ask]').forEach(function(btn){
+    btn.addEventListener('click', function(){ handleUserText(btn.getAttribute('data-ask')); input.focus(); });
+  });
+
+  function greet(){
+    addMsg('bot',
+      '<p>Hi there 👋 — welcome to <strong>Certified Consumer Services LLC</strong>. I\'m the office receptionist, here to help you fast.</p>' +
+      '<p>I can explain our credit services, answer questions about the process, or set up a <strong>consultation request</strong> in about a minute. What can I do for you?</p>');
+    setChips(DEFAULT_CHIPS);
+  }
+  function restart(){
+    intake = null; lastSummary = '';
+    log.innerHTML = '';
+    greet();
+    showToast('Demo restarted.');
+  }
+  greet();
+
+  // --- Floating widget open/close (merged) ---
+  var ccsRecFab = document.getElementById('ccs-rec-fab');
+  var ccsRecWidget = document.getElementById('ccs-rec-widget');
+  function ccsRecToggle(force){
+    var open = (typeof force === 'boolean') ? force : !ccsRecWidget.classList.contains('ccs-rec-open');
+    ccsRecWidget.classList.toggle('ccs-rec-open', open);
+    ccsRecFab.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(open){ setTimeout(function(){ input.focus(); }, 60); }
+  }
+  if(ccsRecFab){ ccsRecFab.addEventListener('click', function(){ ccsRecToggle(); }); }
+  var ccsRecClose = document.getElementById('ccs-rec-close');
+  if(ccsRecClose){ ccsRecClose.addEventListener('click', function(){ ccsRecToggle(false); }); }
+  window.ccsRecToggle = ccsRecToggle;
+})();
 </script>
 </body>
 </html>
